@@ -1,0 +1,75 @@
+# H-FNO Configuration for Thermal Sensor (RTD) Case Study
+# This configuration reproduces the results from the paper
+
+# Model Configuration
+model:
+  type: "hfno"
+  in_channels: 4          # x, y, thermal conductivity, boundary temp
+  out_channels: 1         # Temperature field
+  hidden_channels: 64
+  num_layers: 4
+  num_modes: 12
+  modes1: 12
+  modes2: 12
+  use_local_conv: true
+  local_kernel_size: 3
+  dropout: 0.0
+  activation: "gelu"
+
+# Data Configuration
+data:
+  data_path: "data/thermal"
+  resolution: 64
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  normalize: true
+  augmentation: true
+
+# Training Configuration
+training:
+  epochs: 500
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  min_lr: 0.000001
+  warmup_epochs: 10
+  gradient_clip: 1.0
+  loss_fn: "mse"
+
+# Regularization
+regularization:
+  dropout: 0.0
+  physics_weight: 0.0    # Set > 0 for physics-informed training
+
+# Checkpointing
+checkpoint:
+  save_dir: "checkpoints/thermal"
+  save_every: 50
+  save_best: true
+
+# Logging
+logging:
+  log_dir: "runs/thermal"
+  log_every: 10
+
+# Early Stopping
+early_stopping:
+  enabled: true
+  patience: 50
+
+# Hardware
+hardware:
+  device: "auto"          # "auto", "cuda", "cpu"
+  num_workers: 4
+  pin_memory: true
+
+# Reproducibility
+seed: 42
+
+# Experiment metadata
+experiment:
+  name: "thermal_rtd_hfno"
+  description: "H-FNO for thermal sensor (RTD) response prediction"
+  version: "1.0"

@@ -1,0 +1,75 @@
+# H-FNO Configuration for Flow Sensor (Orifice Plate) Case Study
+
+# Model Configuration
+model:
+  type: "hfno"
+  in_channels: 4          # x, y, Reynolds number, beta ratio
+  out_channels: 3         # Velocity (u, v) and pressure
+  hidden_channels: 96
+  num_layers: 5
+  num_modes: 20
+  modes1: 20
+  modes2: 10
+  use_local_conv: true
+  local_kernel_size: 3
+  dropout: 0.0
+  activation: "gelu"
+
+# Data Configuration
+data:
+  data_path: "data/flow"
+  resolution: [128, 64]   # Rectangular domain
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  normalize: true
+  augmentation: false     # No augmentation for flow (directional)
+  reynolds_range: [1000, 50000]
+
+# Training Configuration
+training:
+  epochs: 500
+  batch_size: 16          # Smaller batch for larger model
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  min_lr: 0.000001
+  warmup_epochs: 20
+  gradient_clip: 1.0
+  loss_fn: "mse"
+
+# Regularization
+regularization:
+  dropout: 0.0
+  physics_weight: 0.1     # Continuity equation regularization
+
+# Checkpointing
+checkpoint:
+  save_dir: "checkpoints/flow"
+  save_every: 50
+  save_best: true
+
+# Logging
+logging:
+  log_dir: "runs/flow"
+  log_every: 10
+
+# Early Stopping
+early_stopping:
+  enabled: true
+  patience: 50
+
+# Hardware
+hardware:
+  device: "auto"
+  num_workers: 4
+  pin_memory: true
+
+# Reproducibility
+seed: 42
+
+# Experiment metadata
+experiment:
+  name: "flow_orifice_hfno"
+  description: "H-FNO for flow sensor (orifice plate) response prediction"
+  version: "1.0"

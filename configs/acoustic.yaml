@@ -1,0 +1,75 @@
+# H-FNO Configuration for Acoustic Sensor (Microphone Array) Case Study
+
+# Model Configuration
+model:
+  type: "hfno"
+  in_channels: 5          # x, y, source_x, source_y, frequency
+  out_channels: 2         # Pressure field (real, imaginary)
+  hidden_channels: 64
+  num_layers: 4
+  num_modes: 16
+  modes1: 16
+  modes2: 16
+  use_local_conv: true
+  local_kernel_size: 3
+  dropout: 0.0
+  activation: "gelu"
+
+# Data Configuration
+data:
+  data_path: "data/acoustic"
+  resolution: 64
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  normalize: true
+  augmentation: true
+  frequency_range: [20, 20000]  # Hz
+
+# Training Configuration
+training:
+  epochs: 500
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  min_lr: 0.000001
+  warmup_epochs: 10
+  gradient_clip: 1.0
+  loss_fn: "mse"
+
+# Regularization
+regularization:
+  dropout: 0.0
+  physics_weight: 0.0
+
+# Checkpointing
+checkpoint:
+  save_dir: "checkpoints/acoustic"
+  save_every: 50
+  save_best: true
+
+# Logging
+logging:
+  log_dir: "runs/acoustic"
+  log_every: 10
+
+# Early Stopping
+early_stopping:
+  enabled: true
+  patience: 50
+
+# Hardware
+hardware:
+  device: "auto"
+  num_workers: 4
+  pin_memory: true
+
+# Reproducibility
+seed: 42
+
+# Experiment metadata
+experiment:
+  name: "acoustic_array_hfno"
+  description: "H-FNO for acoustic sensor array response prediction"
+  version: "1.0"
